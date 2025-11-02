@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>1 Occupation number representation | Quantum Field Theory</title>
+  <meta name="description" content="1 Occupation number representation | Quantum Field Theory" />
+  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="1 Occupation number representation | Quantum Field Theory" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="1 Occupation number representation | Quantum Field Theory" />
+  
+  
+  
+
+<meta name="author" content="Nicholas Lyu" />
+
+
+<meta name="date" content="2025-11-02" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="index.html"/>
+<link rel="next" href="bibliography.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="1" data-path="occupation-number-representation.html"><a href="occupation-number-representation.html"><i class="fa fa-check"></i><b>1</b> Occupation number representation</a>
+<ul>
+<li class="chapter" data-level="" data-path="occupation-number-representation.html"><a href="occupation-number-representation.html#HarmonicOscillator"><i class="fa fa-check"></i>Review: harmonic oscillator</a></li>
+<li class="chapter" data-level="" data-path="occupation-number-representation.html"><a href="occupation-number-representation.html#phonons"><i class="fa fa-check"></i>Coupled oscillators and phonons</a></li>
+<li class="chapter" data-level="" data-path="occupation-number-representation.html"><a href="occupation-number-representation.html#continuumOperator"><i class="fa fa-check"></i>Continuum limit</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="bibliography.html"><a href="bibliography.html"><i class="fa fa-check"></i>Bibliography</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Quantum Field Theory</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="occupation-number-representation" class="section level1 hasAnchor" number="1">
+<h1><span class="header-section-number">1</span> Occupation number representation<a href="occupation-number-representation.html#occupation-number-representation" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<ol style="list-style-type: decimal">
+<li>Important insights from <a href="occupation-number-representation.html#HarmonicOscillator">harmonic oscillators</a>:
+<ul>
+<li>Harmonic oscillator <span class="math inline">\(\leftrightarrow\)</span> variable quanta of energy at regularly spaced intervals, with a nontrivial vacuum state.</li>
+<li><a href="occupation-number-representation.html#phonons">Quadratically coupling</a> can be decoupled by orthoganalization.</li>
+</ul></li>
+<li>For <strong>free particles in a box</strong>, total energy is <span class="math inline">\(\sum_{p_j} E_{p_j} n_{p_j}\)</span>, which is equivalent to <span class="math inline">\(\mathbb N\)</span> harmonic oscillators with energy spacing <span class="math inline">\(E_{p_j}\)</span>, each in excitation <span class="math inline">\(n_{p_j}\)</span>.
+<ul>
+<li>Side remark: why is energy so important? Because it is the generator of time translation!</li>
+</ul></li>
+</ol>
+<div id="HarmonicOscillator" class="section level2 unnumbered hasAnchor">
+<h2>Review: harmonic oscillator<a href="occupation-number-representation.html#HarmonicOscillator" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+Recall canonical quantization <span class="math inline">\(p\mapsto \hat p =-i\hbar\partial_{x}\)</span> and canonical commutation relation:
+<span class="math display">\[\begin{aligned}
+    \partial_{x} (x|\psi\rangle) = |\psi\rangle+ x\partial_{x} |\psi\rangle\implies \hat p \hat x = -i\hbar+ \hat x \hat p \implies [\hat x, \hat p] = i\hbar
+\end{aligned}\]</span>
+<p>To be more precise, let <span class="math inline">\(\langle x|\)</span> denote the dirac-delta position wave-function at position <span class="math inline">\(x\)</span> such that <span class="math inline">\(\langle x|\psi\rangle= \psi(x)\)</span> in the position representation, we’re claiming that
+<span class="math display" id="eq:mdef">\[\begin{equation}
+    \langle x|\hat p|\psi\rangle= -i\hbar\partial_{x} \langle x|\psi\rangle
+    \tag{1.1}
+\end{equation}\]</span></p>
+<div class="proposition">
+<p><span id="prp:unlabeled-div-1" class="proposition"><strong>Proposition 1.1  (refactoring the harmonic oscillator Hamiltonian) </strong></span></p>
+<span class="math display">\[
+    E = \dfrac 1 2 m\omega^2 x^2 + \dfrac{p^2}{2m} \implies H = \dfrac 1 2 m\omega^2 {\hat x}^2 + \dfrac{\hat p^2}{2m} = \dfrac 1 2 m\omega^2 {\hat x}^2 - \dfrac{\hbar^2}{2m}\partial_{x}^2
+\]</span>
+Going to units where <span class="math inline">\(m=1\)</span>, we get
+<span class="math display">\[\begin{aligned}
+    (\omega \hat x - i\hat p)(\omega \hat x + i\hat p)
+    &amp;= \omega^2 \hat x^2 + \hat p^2 - i \omega \hat p \hat x + i \omega \hat x \hat p \\
+    &amp;= \omega^2 \hat x^2 + \hat p^2 - \hbar\omega \\
+    H
+    &amp;= \dfrac 1 2 (\omega \hat x - i\hat p)(\omega \hat x + i\hat p) + \dfrac 1 2 \hbar\omega
+\end{aligned}\]</span>
+</div>
+<p>Further recall that <span class="math inline">\(\hat x, \hat p\)</span> are both self-adjoint:</p>
+<div class="proposition">
+<p><span id="prp:unlabeled-div-2" class="proposition"><strong>Proposition 1.2  (momentum operator is self-adjoint) </strong></span></p>
+<span class="math display">\[\begin{aligned}
+    \langle\hat p \phi, \psi\rangle
+    &amp;= \int [-i\hbar\partial_{x} \phi(x)]^* \psi(x)\, dx \\
+    &amp;= i \hbar\int \phi(x)^* \partial_{x} \psi(x)\, dx + \left(\int_{-\infty}^\infty \phi\psi \right)_{=0} = \langle\phi, \hat p \psi\rangle
+\end{aligned}\]</span>
+</div>
+<div class="definition">
+<p><span id="def:unlabeled-div-3" class="definition"><strong>Definition 1.1  (oscillator algebra operators) </strong></span></p>
+Consider the following definition of <span class="math inline">\(\hat a\)</span> and <span class="math inline">\(\hat a^\dagger\)</span>:
+<span class="math display">\[\begin{aligned}
+    \hat a
+    &amp;= \sqrt{\dfrac{\omega}{2\hbar}} \left(\hat x + \dfrac{i}{\omega}\hat p\right) \\
+    \hbar\omega aa^\dagger
+    &amp;= \hbar\omega \cdot \dfrac{1}{2\hbar\omega} (\omega \hat x - i\hat p)(\omega \hat x + i\hat p) = H - \dfrac 1 2 \hbar\omega   \\
+    H &amp;= \hbar\omega \left(a^\dagger a + \dfrac 1 2\right)
+    \\
+    [\hat a, \hat a^\dagger]
+    &amp;= \dfrac 1 {2\hbar\omega} [\omega \hat x + i\hat p, \omega \hat x - i\hat p]
+    = \dfrac 1 {\hbar\omega} [\omega \hat x, -i\hat p] = \dfrac{-i}{\hbar} [\hat x, \hat p] = 1
+\end{aligned}\]</span>
+</div>
+<div class="proposition">
+<p><span id="prp:unlabeled-div-4" class="proposition"><strong>Proposition 1.3  (eigenvalue and normalization) </strong></span>Define the <strong>number operator</strong> <span class="math inline">\(\hat n = aa^\dagger\)</span> and assume existence of <strong>vacuum state</strong> <span class="math inline">\(|0\rangle\)</span>. Let <span class="math inline">\(|j\rangle\)</span> denote the <span class="math inline">\(j\)</span>-th eigenstate of <span class="math inline">\(n\)</span>, then (from now on we drop hat to reduce clutter):</p>
+<span class="math display">\[\begin{aligned}
+    n a |j\rangle
+    = a^\dagger a a|j\rangle
+    = (aa^\dagger- [a, a^\dagger]) a|j\rangle= a n |j\rangle- a|j\rangle= a (j-1) |j\rangle
+\end{aligned}\]</span>
+This implies that <span class="math inline">\(a|j\rangle\)</span> is the <span class="math inline">\((j-1)\)</span>-th eigenstate of <span class="math inline">\(n\)</span>. Similarly,
+<span class="math display">\[\begin{aligned}
+    n a^\dagger|j\rangle= a^\dagger a a^\dagger|j\rangle
+    = a^\dagger(a^\dagger a+[a, a^\dagger]) |j\rangle
+    = a^\dagger(n+1)|j\rangle= (j+1) a^\dagger|j\rangle
+\end{aligned}\]</span>
+<p>Note that the <span class="math inline">\(a, a^\dagger\)</span> <strong>are not normalized</strong>! To ensure proper normalization need <span class="math inline">\(\langle j|j\rangle= 1\)</span> which implies
+<span class="math display" id="eq:ladder">\[
+    |j\rangle= \dfrac{(a^\dagger)^j}{\sqrt{j!}} |0\rangle, \quad a^\dagger|j\rangle\implies a|j\rangle= \sqrt{j}|j-1\rangle, \quad a^\dagger|j\rangle= \sqrt{j+1}|j+1\rangle
+    \tag{1.2}
+\]</span></p>
+</div>
+<div class="proposition">
+<p><span id="prp:unlabeled-div-5" class="proposition"><strong>Proposition 1.4  (Hermite polynomial) </strong></span>Pinning down the exact wavefunction formula for <span class="math inline">\(|0\rangle\)</span>, which is <span class="math inline">\(\psi_0(x) = \langle x|0\rangle\)</span> yields all later powers by repeated application of <span class="math inline">\(a^\dagger\)</span>. Recall equation <a href="occupation-number-representation.html#eq:ladder">(1.2)</a>
+<span class="math display">\[
+    0 = a |0\rangle\propto \left(\hat x + \dfrac{i}{\omega}\hat p\right)|0\rangle
+\]</span>
+We aim for <span class="math inline">\(\langle x|0\rangle=\psi_0(x)\)</span>, and the equation above is a wavefunction equation. To type-check, left-product by <span class="math inline">\(\langle x|\)</span> and recall <span class="math inline">\(\langle x|\hat p|0\rangle 0 -i\hbar\partial_{x} \langle x|0\rangle\)</span> to obtain
+<span class="math display">\[
+    0 = \left(x + \dfrac{\hbar}{\omega} \partial_{x}\right)\langle x|0\rangle\iff \langle x|0\rangle= \left(\dfrac{\omega}{\pi \hbar}\right)^{1/4} e^{-m\omega x^2/2\hbar}
+\]</span></p>
+</div>
+</div>
+<div id="phonons" class="section level2 unnumbered hasAnchor">
+<h2>Coupled oscillators and phonons<a href="occupation-number-representation.html#phonons" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Consider <span class="math inline">\(k\)</span> unit-spaced the nearest-neighbor coupled Hamiltonian with periodic boundary conditions (so integer operations are mod-<span class="math inline">\(N\)</span>):
+<span class="math display">\[
+    \hat H = \sum_j \dfrac{p_j^2}{2m} + \dfrac 1 2 m \omega^2 (x_{j+1} - x_j)^2
+\]</span>
+One major theme is that quadratic interaction behaves as uncoupled excitations in mode space via orthoganalization.</p>
+<div class="proposition">
+<p><span id="prp:unlabeled-div-6" class="proposition"><strong>Proposition 1.5  (discrete Fourier transform of operators) </strong></span></p>
+Given <span class="math inline">\(x_j, p_j\)</span>, write them as
+<span class="math display">\[\begin{aligned}
+    x_j &amp;= \dfrac 1 {\sqrt N}\sum_k \tilde x_j e^{ikj}, \quad
+    p_j = \dfrac 1 {\sqrt N}\sum_k \tilde p_j e^{ikj}, \quad (\hat x_j, \hat p_j)^\dagger= (\hat x_{-j}, \hat p_{-j})
+\end{aligned}\]</span>
+</div>
+<p>The inverse mapping is <span class="math inline">\((\tilde x_j, k)\mapsto (x_j, -k)\)</span>. Also recall that the implicit assumption of DFT is that signals repeat at discrete intervals, so let’s enforce <span class="math inline">\(e^{ikj}=e^{i(k+N)j}\implies kNj = 2\pi m \implies k = \dfrac{2\pi m}{N}\)</span>, where <span class="math inline">\(m\in (-N/2, N/2]\cap \mathbb Z\)</span>. Further recalling the roots of unity relation
+<span class="math display">\[
+    \sum_{j=0}^{N-1} e^{ikj} = N \delta_{k0}
+\]</span>
+We can proceed to compute commutator relations etc and rewrite the Hamiltonian in decoupled form:
+<span class="math display">\[
+    H = \sum_k \dfrac 1 {2m} \hat p_k \hat p_{-k} + \dfrac 1 2 m \omega_k^2 \hat x_k \hat x_{-k}
+\]</span>
+Reinvoking the factoring machinery yields the phonon operators.</p>
+<div class="remark">
+<p><span id="unlabeled-div-7" class="remark"><em>Remark</em>. </span>More generally, recognize the Hamiltonian as <span class="math inline">\(\hat H = a \cdot \|\mathbf p\|^2 + b\cdot \langle\mathbf x | K | \mathbf x\rangle\)</span>, where <span class="math inline">\(K\)</span> is the kinetic interaction matrix. Without loss of generality, we can replace <span class="math inline">\((\mathbf x, \mathbf p)\mapsto (R\mathbf x, R\mathbf p)\)</span> and leave the quadratic Hamiltonian invariant. In the special case above, the DFT matrix is the orthoganalizer of the circulant nearest-neighbor matrix.</p>
+</div>
+</div>
+<div id="continuumOperator" class="section level2 unnumbered hasAnchor">
+<h2>Continuum limit<a href="occupation-number-representation.html#continuumOperator" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In this section, we work in natural units <span class="math inline">\(\hbar= 1\)</span>.
+Consider a 1D box of length <span class="math inline">\(L\)</span>, then running waves satisfying <span class="math inline">\(H = \hat p^2/2m\)</span> have solutions <span class="math inline">\(\psi(x) = \dfrac{e^{ipx}}{\sqrt L}\)</span> where momentum are indexed by
+<span class="math display">\[
+    p_m = \dfrac{2\pi m}{L}
+\]</span>
+Given particles <span class="math inline">\(1, \dots, m\)</span> in momentum states <span class="math inline">\(p_1, \dots, p_m\)</span>, with <span class="math inline">\(n_j\)</span> particles occupying momentum <span class="math inline">\(p_j\)</span>, we have
+<span class="math display">\[
+    H = \sum_{j=1}^m n_j E_{p_j}
+\]</span>
+<strong>But this is exactly the multi-oscillator Hamiltonian</strong> (up to constants) for:</p>
+<ol style="list-style-type: decimal">
+<li>The <span class="math inline">\(j\)</span>-th oscillator with quanta-energy corresponding to <span class="math inline">\(E_{p_j}\)</span>.</li>
+<li>The <span class="math inline">\(j\)</span>-th oscillator in the <span class="math inline">\(n_j\)</span>-th excited state!</li>
+</ol>
+<p>For concreteness, consider 3 particles in Fourier momentum modes <span class="math inline">\((1, 1, 2)\)</span>. This is equivalent to two harmonic oscillators with the (first, second) subsystem in the (second, first) excited level, respectively.</p>
+<p>In the continuum limit (box goes to infinity), oscillators are parameterized by continuous momentum levels, so
+<span class="math display">\[
+    H = \int d^3 \mathbf p E_{\mathbf p} \hat n_{\mathbf p}
+    = \int d^3 \mathbf p \, E_{\mathbf p} \hat a_{\mathbf p}^\dagger a_{\mathbf p}
+\]</span>
+Unpacking this: <span style="color:blue"> given a system of particles in free space with <span class="math inline">\(\langle\psi|\hat n_{\mathbf p}|\psi\rangle\)</span> density occupying momentum mode <span class="math inline">\(\mathbf p\)</span>, their total energy is equivalent to the continuum integral of harmonic oscillator with energy <span class="math inline">\(\mathbf E_{\mathbf p}\)</span> in <span class="math inline">\(n_{\mathbf p}\)</span>-th excited state.</span>. Here, the operators <span class="math inline">\(\hat a_{\mathbf p}^\dagger\)</span> creates a particle of particular momentum <span class="math inline">\(\mathbf p\)</span>.</p>
+<p>Let’s also recall</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="index.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="bibliography.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": true,
+"twitter": true,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": null,
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

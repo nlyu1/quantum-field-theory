@@ -1,0 +1,146 @@
+# Occupation number representation 
+
+1. Important insights from [harmonic oscillators](#HarmonicOscillator): 
+    - Harmonic oscillator $\leftrightarrow$ variable quanta of energy at regularly spaced intervals, with a nontrivial vacuum state. 
+    - [Quadratically coupling](#phonons) can be decoupled by orthoganalization. 
+2. For **free particles in a box**, total energy is $\sum_{p_j} E_{p_j} n_{p_j}$, which is equivalent to $\mbb N$ harmonic oscillators with energy spacing $E_{p_j}$, each in excitation $n_{p_j}$. 
+    - Side remark: why is energy so important? Because it is the generator of time translation! 
+
+## Review: harmonic oscillator {#HarmonicOscillator -}
+
+Recall canonical quantization $p\mapsto \hat p =-i\hb \pd x$ and canonical commutation relation: 
+\begin{aligned}
+    \pd x (x|\psi\ra) = |\psi\ra + x\pd x |\psi\ra \implies \hat p \hat x = -i\hb + \hat x \hat p \implies [\hat x, \hat p] = i\hb
+\end{aligned}
+To be more precise, let $\la x|$ denote the dirac-delta position wave-function at position $x$ such that $\la x|\psi\ra = \psi(x)$ in the position representation, we're claiming that 
+\begin{equation}
+    \la x|\hat p|\psi\ra = -i\hb \pd x \la x|\psi\ra
+    (\#eq:mdef)
+\end{equation}
+
+:::{.proposition name="refactoring the harmonic oscillator Hamiltonian"}
+\[ 
+    E = \df 1 2 m\omega^2 x^2 + \df{p^2}{2m} \implies H = \df 1 2 m\omega^2 {\hat x}^2 + \df{\hat p^2}{2m} = \df 1 2 m\omega^2 {\hat x}^2 - \df{\hb^2}{2m}\pd x^2
+\] 
+Going to units where $m=1$, we get 
+\begin{aligned}
+    (\omega \hat x - i\hat p)(\omega \hat x + i\hat p) 
+    &= \omega^2 \hat x^2 + \hat p^2 - i \omega \hat p \hat x + i \omega \hat x \hat p \\ 
+    &= \omega^2 \hat x^2 + \hat p^2 - \hb \omega \\ 
+    H
+    &= \df 1 2 (\omega \hat x - i\hat p)(\omega \hat x + i\hat p) + \df 1 2 \hb \omega 
+\end{aligned}
+:::
+
+Further recall that $\hat x, \hat p$ are both self-adjoint:
+
+:::{.proposition name="momentum operator is self-adjoint"}
+\begin{aligned}
+    \la \hat p \phi, \psi\ra 
+    &= \int [-i\hb \pd x \phi(x)]^* \psi(x)\, dx \\ 
+    &= i \hb \int \phi(x)^* \pd x \psi(x)\, dx + \left(\int_{-\infty}^\infty \phi\psi \right)_{=0} = \la \phi, \hat p \psi\ra 
+\end{aligned}
+:::
+
+:::{.definition name="oscillator algebra operators"} 
+Consider the following definition of $\hat a$ and $\hat a^\dag$: 
+\begin{aligned}
+    \hat a 
+    &= \sqrt{\df{\omega}{2\hb}} \left(\hat x + \df{i}{\omega}\hat p\right) \\ 
+    \hb \omega aa^\dag 
+    &= \hb \omega \cdot \df{1}{2\hb \omega} (\omega \hat x - i\hat p)(\omega \hat x + i\hat p) = H - \df 1 2 \hb \omega   \\ 
+    H &= \hb \omega \left(a^\dag a + \df 1 2\right)
+    \\ 
+    [\hat a, \hat a^\dag] 
+    &= \df 1 {2\hb \omega} [\omega \hat x + i\hat p, \omega \hat x - i\hat p]
+    = \df 1 {\hb \omega} [\omega \hat x, -i\hat p] = \df{-i}{\hb} [\hat x, \hat p] = 1
+\end{aligned}
+:::
+
+:::{.proposition name="eigenvalue and normalization"}
+Define the **number operator** $\hat n = aa^\dag$ and assume existence of **vacuum state** $|0\ra$. Let $|j\ra$ denote the $j$-th eigenstate of $n$, then (from now on we drop hat to reduce clutter): 
+
+\begin{aligned}
+    n a |j\ra 
+    = a^\dag a a|j\ra 
+    = (aa^\dag - [a, a^\dag]) a|j\ra = a n |j\ra - a|j\ra = a (j-1) |j\ra 
+\end{aligned}
+This implies that $a|j\ra$ is the $(j-1)$-th eigenstate of $n$. Similarly, 
+\begin{aligned}
+    n a^\dag |j\ra = a^\dag a a^\dag |j\ra 
+    = a^\dag (a^\dag a+[a, a^\dag]) |j\ra 
+    = a^\dag (n+1)|j\ra = (j+1) a^\dag |j\ra 
+\end{aligned}
+Note that the $a, a^\dag$ **are not normalized**! To ensure proper normalization need $\la j|j\ra = 1$ which implies 
+\[ 
+    |j\ra = \df{(a^\dag)^j}{\sqrt{j!}} |0\ra, \quad a^\dag |j\ra \implies a|j\ra = \sqrt{j}|j-1\ra, \quad a^\dag |j\ra = \sqrt{j+1}|j+1\ra 
+    (\#eq:ladder)
+\] 
+:::
+
+:::{.proposition name="Hermite polynomial"}
+Pinning down the exact wavefunction formula for $|0\ra$, which is $\psi_0(x) = \la x|0\ra$ yields all later powers by repeated application of $a^\dag$. Recall equation \@ref(eq:ladder) 
+\[ 
+    0 = a |0\ra \propto \left(\hat x + \df{i}{\omega}\hat p\right)|0\ra 
+\] 
+We aim for $\la x|0\ra=\psi_0(x)$, and the equation above is a wavefunction equation. To type-check, left-product by $\la x|$ and recall $\la x|\hat p|0\ra 0 -i\hb \pd x \la x|0\ra$ to obtain 
+\[ 
+    0 = \left(x + \df{\hb}{\omega} \pd x\right)\la x|0\ra \iff \la x|0\ra = \left(\df{\omega}{\pi \hb}\right)^{1/4} e^{-m\omega x^2/2\hb}
+\] 
+:::
+
+## Coupled oscillators and phonons {#phonons -}
+
+Consider $k$ unit-spaced the nearest-neighbor coupled Hamiltonian with periodic boundary conditions (so integer operations are mod-$N$): 
+\[ 
+    \hat H = \sum_j \df{p_j^2}{2m} + \df 1 2 m \omega^2 (x_{j+1} - x_j)^2 
+\] 
+One major theme is that quadratic interaction behaves as uncoupled excitations in mode space via orthoganalization. 
+
+:::{.proposition name="discrete Fourier transform of operators"}
+Given $x_j, p_j$, write them as 
+\begin{aligned}
+    x_j &= \df 1 {\sqrt N}\sum_k \tilde x_j e^{ikj}, \quad 
+    p_j = \df 1 {\sqrt N}\sum_k \tilde p_j e^{ikj}, \quad (\hat x_j, \hat p_j)^\dag = (\hat x_{-j}, \hat p_{-j}) 
+\end{aligned}
+:::
+The inverse mapping is $(\tilde x_j, k)\mapsto (x_j, -k)$. Also recall that the implicit assumption of DFT is that signals repeat at discrete intervals, so let's enforce $e^{ikj}=e^{i(k+N)j}\implies kNj = 2\pi m \implies k = \df{2\pi m}{N}$, where $m\in (-N/2, N/2]\cap \mbb Z$. Further recalling the roots of unity relation 
+\[ 
+    \sum_{j=0}^{N-1} e^{ikj} = N \delta_{k0}
+\] 
+We can proceed to compute commutator relations etc and rewrite the Hamiltonian in decoupled form: 
+\[ 
+    H = \sum_k \df 1 {2m} \hat p_k \hat p_{-k} + \df 1 2 m \omega_k^2 \hat x_k \hat x_{-k}
+\] 
+Reinvoking the factoring machinery yields the phonon operators. 
+
+:::{.remark}
+More generally, recognize the Hamiltonian as $\hat H = a \cdot \|\mbf p\|^2 + b\cdot \la \mbf x | K | \mbf x\ra$, where $K$ is the kinetic interaction matrix. Without loss of generality, we can replace $(\mbf x, \mbf p)\mapsto (R\mbf x, R\mbf p)$ and leave the quadratic Hamiltonian invariant. In the special case above, the DFT matrix is the orthoganalizer of the circulant nearest-neighbor matrix. 
+:::
+
+## Continuum limit {#continuumOperator -}
+
+In this section, we work in natural units $\hb = 1$. 
+Consider a 1D box of length $L$, then running waves satisfying $H = \hat p^2/2m$ have solutions $\psi(x) = \df{e^{ipx}}{\sqrt L}$ where momentum are indexed by 
+\[ 
+    p_m = \df{2\pi m}{L}
+\] 
+Given particles $1, \dots, m$ in momentum states $p_1, \dots, p_m$, with $n_j$ particles occupying momentum $p_j$, we have 
+\[ 
+    H = \sum_{j=1}^m n_j E_{p_j}
+\] 
+**But this is exactly the multi-oscillator Hamiltonian** (up to constants) for: 
+
+1. The $j$-th oscillator with quanta-energy corresponding to $E_{p_j}$. 
+2. The $j$-th oscillator in the $n_j$-th excited state! 
+
+For concreteness, consider 3 particles in Fourier momentum modes $(1, 1, 2)$. This is equivalent to two harmonic oscillators with the (first, second) subsystem in the (second, first) excited level, respectively. 
+
+In the continuum limit (box goes to infinity), oscillators are parameterized by continuous momentum levels, so 
+\[ 
+    H = \int d^3 \mbf p E_{\mbf p} \hat n_{\mbf p}
+    = \int d^3 \mbf p \, E_{\mbf p} \hat a_{\mbf p}^\dag a_{\mbf p}
+\] 
+Unpacking this: <span style="color:blue"> given a system of particles in free space with $\la \psi|\hat n_{\mbf p}|\psi\ra$ density occupying momentum mode $\mbf p$, their total energy is equivalent to the continuum integral of harmonic oscillator with energy $\mbf E_{\mbf p}$ in $n_{\mbf p}$-th excited state.</span>. Here, the operators $\hat a_{\mbf p}^\dag$ creates a particle of particular momentum $\mbf p$. 
+
+Let's also recall 
